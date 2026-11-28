@@ -13,14 +13,14 @@ public class Client {
         int port = 8010;
         InetAddress address = InetAddress.getByName("localhost");
         Socket socket = new Socket(address, port);
-        PrintWriter toSocket = new PrintWriter(socket.getOutputStream(), true);
-        BufferedReader fromSocket = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        toSocket.println("Hello World from socket "+socket.getLocalSocketAddress());
-        String line = fromSocket.readLine();
+        PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+        BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+    
+        String line = reader.readLine();
 
         System.out.println("From Socket "+ line);
-        toSocket.close();
-        fromSocket.close();
+        writer.close();
+        reader.close();
         socket.close();
     }
     
